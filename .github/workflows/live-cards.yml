@@ -25,14 +25,6 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Generate contribution snake
-        uses: Platane/snk@v3
-        with:
-          github_user_name: ${{ github.repository_owner }}
-          outputs: |
-            dist/github-contribution-grid-snake.svg?color_snake=#522B5B&color_dots=#F6EAF0,#E6C3D3,#C48BA8,#854F6C,#2B124C
-            dist/github-contribution-grid-snake-dark.svg?color_snake=#FBE4D8&color_dots=#21122B,#522B5B,#854F6C,#C48BA8,#F2A9C4
-
       - name: Publish to output branch
         uses: crazy-max/ghaction-github-pages@v4
         with:

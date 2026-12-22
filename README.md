@@ -166,12 +166,7 @@
 
 <img src="https://raw.githubusercontent.com/tass027/tass027/output/languages.svg" width="100%" alt="Languages used across my public projects"/>
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/tass027/tass027/output/github-contribution-grid-snake-dark.svg"/>
-  <img src="https://raw.githubusercontent.com/tass027/tass027/output/github-contribution-grid-snake.svg" width="100%" alt="Snake eating my contribution graph"/>
-</picture>
-
-<sub>Redrawn every night by <a href="./.github/workflows/snake.yml">my own GitHub Action</a></sub>
+<sub>Redrawn every night by <a href="./.github/workflows/live-cards.yml">my own GitHub Action</a></sub>
 
 </div>
 
