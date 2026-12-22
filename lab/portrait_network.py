@@ -148,7 +148,7 @@ def draw(network: Network, frames: list[tuple[int, str]], losses: list[float]) -
         a, b = 100 * start / total, 100 * (start + seconds) / total
         before = f"0%,{a:.2f}%{{opacity:0}}" if i else ""
         after = f"{b:.2f}%,100%{{opacity:0}}" if i < len(frames) - 1 else "100%{opacity:1}"
-        css += f"@keyframes f{i}{{{before}{a + 0.01:.2f}%,{b - 0.01:.2f}%{{opacity:1}}{after}}}"
+        css += f"@keyframes f{i}{{{before}{a + 0.01 * bool(i):.2f}%,{b - 0.01:.2f}%{{opacity:1}}{after}}}"
         css += f".f{i}{{opacity:{int(i == len(frames) - 1)};animation:f{i} {total}s linear infinite}}"
         pictures += (
             f'<g class="f{i}"><image x="636" y="84" width="328" height="328" clip-path="url(#face)" '
