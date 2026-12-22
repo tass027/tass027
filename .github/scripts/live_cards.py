@@ -1,7 +1,7 @@
 """Draw the live cards of the profile from public GitHub data.
 
 Usage: GITHUB_TOKEN=... python live_cards.py <login> <output folder>
-Writes activity.svg and languages.svg. Standard library only.
+Writes activity.svg (a city built from contributions) and languages.svg. Standard library only.
 """
 
 import json
@@ -35,12 +35,12 @@ query($login: String!) {
 }
 """
 
-WEEKS = 16  # length of the chart
+WEEKS = 16  # length of the city
+TILE = (26, 13)  # half width and half height of a tile
 FONT = "font-family=\"Poppins,'Segoe UI',Helvetica,Arial,sans-serif\""
 COLORS = ["#FBE4D8", "#F2A9C4", "#C79BE8", "#E58FB0", "#B9A3F5", "#F7C59F", "#854F6C"]
 DEFS = """<defs>
 <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#190019"/><stop offset=".55" stop-color="#2B124C"/><stop offset="1" stop-color="#522B5B"/></linearGradient>
-<linearGradient id="area" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#DFB6B2" stop-opacity=".65"/><stop offset="1" stop-color="#854F6C" stop-opacity=".05"/></linearGradient>
 <style>.p{animation:p 2.4s ease-in-out infinite}@keyframes p{50%{opacity:.35}}@media (prefers-reduced-motion:reduce){*{animation:none!important}}</style>
 </defs>"""
 
@@ -74,43 +74,72 @@ def card(height: int, label: str, body: str) -> str:
     )
 
 
+def polygon(points, color, extra=""):
+    shape = " ".join(f"{x:.1f},{y:.1f}" for x, y in points)
+    return f'<polygon points="{shape}" fill="{color}"{extra}/>'
+
+
+def building(x: float, y: float, height: float, seed: int) -> str:
+    """One block of the city. (x, y) is the top corner of its tile on the ground."""
+    w, h = TILE
+    roof = y - height
+    body = polygon([(x - w, roof + h), (x, roof + 2 * h), (x, y + 2 * h), (x - w, y + h)], "#854F6C")
+    body += polygon([(x + w, roof + h), (x, roof + 2 * h), (x, y + 2 * h), (x + w, y + h)], "#522B5B")
+    body += polygon([(x, roof), (x + w, roof + h), (x, roof + 2 * h), (x - w, roof + h)], "#F2A9C4")
+    for floor in range(int((height - 6) // 15)):
+        for side in (-1, 1):
+            for column in (0.28, 0.66):
+                seed = (seed * 73 + 41) % 997
+                left, right = x + side * w * column, x + side * w * (column + 0.18)
+                top = roof + 2 * h + 7 + floor * 15
+                y1, y2 = top - h * column, top - h * (column + 0.18)
+                lit = seed % 3 > 0
+                blink = f' class="p" style="animation-delay:-{seed % 24 / 10}s"' if seed % 7 == 0 else ""
+                body += polygon(
+                    [(left, y1), (right, y2), (right, y2 + 7), (left, y1 + 7)],
+                    "#FFE3A3" if lit else "#2B124C",
+                    blink,
+                )
+    return body
+
+
 def activity_card(user: dict, repos: list[dict]) -> str:
+    """Draw the last weeks as a city at night: one tile per day, one building per active day."""
     calendar = user["contributionsCollection"]["contributionCalendar"]
-    weeks = [w["contributionDays"] for w in calendar["weeks"]]
-    totals = [sum(d["contributionCount"] for d in week) for week in weeks]
+    weeks = [w["contributionDays"] for w in calendar["weeks"]][-WEEKS:]
+    peak = max(d["contributionCount"] for week in weeks for d in week) or 1
     languages = {e["node"]["name"] for r in repos for e in r["languages"]["edges"]}
     figures = [
         (calendar["totalContributions"], "contributions in a year"),
         (len(repos), "public projects"),
-        (len(languages), "languages used"),
-        (max(totals), "in the best week"),
+        (len(languages), "languages in my code"),
     ]
-    weeks, totals = weeks[-WEEKS:], totals[-WEEKS:]
     body = '<circle class="p" cx="42" cy="44" r="6" fill="#34d399"/>'
-    body += text(58, 51, "GitHub activity", 22, weight=700)
-    body += text(964, 51, f"Contributions per week, last {WEEKS} weeks  ·  Updated {date.today():%d %b %Y}", 16, "#DFB6B2", anchor="end")
+    body += text(58, 51, "My code city", 24, weight=700)
+    body += text(964, 51, f"Updated {date.today():%d %b %Y}", 16, "#DFB6B2", anchor="end")
+    for i in range(46):
+        body += f'<circle cx="{300 + i * 149 % 670}" cy="{74 + i * 83 % 210}" r="{1 + i % 3 * 0.4:.1f}" fill="#FBE4D8" opacity="{0.25 + i % 4 * 0.15:.2f}"/>'
+    body += '<path d="M884,84 a38,38 0 1 0 34,56 a31,31 0 1 1 -34,-56z" fill="#FBE4D8" opacity=".9"/>'
     for i, (value, label) in enumerate(figures):
-        x = 36 + i * 240
-        body += text(x, 116, f"{value:,}", 42, weight=700) + text(x, 144, label, 17, "#DFB6B2")
+        y = 136 + i * 92
+        body += text(36, y, f"{value:,}", 46, weight=700) + text(36, y + 27, label, 18, "#DFB6B2")
 
-    left, right, top, bottom = 36, 964, 196, 300
-    step = (right - left) / max(1, len(totals) - 1)
-    peak = max(totals) or 1
-    points = [(left + i * step, bottom - (bottom - top) * t / peak) for i, t in enumerate(totals)]
-    line = " ".join(f"{x:.1f},{y:.1f}" for x, y in points)
-    body += f'<polygon points="{left},{bottom} {line} {right},{bottom}" fill="url(#area)"/>'
-    body += f'<polyline points="{line}" fill="none" stroke="#FBE4D8" stroke-width="2.5" stroke-linejoin="round"/>'
-    for i, ((x, y), total) in enumerate(zip(points, totals)):
-        edge = "start" if i == 0 else "end" if i == len(points) - 1 else "middle"
-        if total:
-            body += f'<circle cx="{x:.1f}" cy="{y:.1f}" r="5" fill="#F2A9C4"/>'
-            body += text(round(x), round(y - 13), total, 16, "#FBE4D8", 600, edge)
-        if i % 3 == 0:
-            day = date.fromisoformat(weeks[i][0]["date"])
-            body += text(round(x), 326, f"{day:%d %b}", 15, "#DFB6B2", anchor=edge)
-    recent = "   ·   ".join(r["name"] for r in repos[:3])
-    body += text(36, 366, "Last updated projects:", 17, "#DFB6B2") + text(226, 366, recent, 17, weight=600)
-    return card(392, "GitHub activity, contributions per week", body)
+    w, h = TILE
+    left, top = 520, 178
+    days = [(c, r, day["contributionCount"]) for c, week in enumerate(weeks) for r, day in enumerate(week)]
+    for c, r, count in sorted(days, key=lambda d: (d[0] + d[1], d[0])):
+        x, y = left + (c - r) * w, top + (c + r) * h
+        corners = [(x, y), (x + w, y + h), (x, y + 2 * h), (x - w, y + h)]
+        body += polygon(corners, "#2B124C", ' stroke="#854F6C" stroke-opacity=".5"')
+        if count:
+            body += building(x, y, 22 + 108 * (count / peak) ** 0.5, c * 7 + r + 1)
+    for c in range(0, len(weeks), 4):
+        day = date.fromisoformat(weeks[c][0]["date"])
+        body += text(left + (c - 7) * w - 8, top + (c + 7) * h + 24, f"{day:%d %b}", 15, "#DFB6B2", anchor="end")
+    body += text(36, 438, "One building = one active day", 16, "#DFB6B2")
+    body += text(36, 462, "Taller = more contributions", 16, "#DFB6B2")
+    body += text(36, 512, "Latest: " + "  ·  ".join(r["name"] for r in repos[:2]), 17, weight=600)
+    return card(536, "GitHub activity drawn as a city at night", body)
 
 
 def languages_card(repos: list[dict]) -> str:

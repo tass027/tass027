@@ -2,11 +2,11 @@
 
 <img src="./assets/header.svg" width="100%" alt="Tasnim Elmehrabi — AI Engineering · Full-Stack Development · Innovation"/>
 
-<a href="https://github.com/tass027"><img src="https://img.shields.io/badge/GitHub-tass027-2B124C?style=for-the-badge&logo=github&logoColor=FBE4D8" alt="GitHub"/></a>
-<img src="https://komarev.com/ghpvc/?username=tass027&style=for-the-badge&color=854F6C&label=VISITORS" alt="Visitors"/>
-<img src="https://img.shields.io/badge/Always-curious-522B5B?style=for-the-badge&logo=sparkfun&logoColor=FBE4D8" alt="Always curious"/>
-
 <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=500&size=17&duration=2600&pause=900&color=DFB6B2&center=true&vCenter=true&width=720&height=34&lines=Dream+it.+Code+it.+Build+it.;Training+local+LLMs+with+Ollama+%F0%9F%A7%A0;Big+Data+%7C+AI+%7C+Full-Stack+%E2%9C%A8;Turning+ideas+into+real+projects+%F0%9F%9A%80" alt="Animated tagline"/>
+
+<a href="https://worldquest-game.vercel.app"><img src="./assets/button-play.svg" height="64" alt="Play WorldQuest"/></a>
+<a href="https://www.linkedin.com/in/tasnim-mehrabi-9bb6372b3/"><img src="./assets/button-linkedin.svg" height="64" alt="LinkedIn"/></a>
+<a href="https://github.com/tass027?tab=repositories"><img src="./assets/button-projects.svg" height="64" alt="All my projects"/></a>
 
 </div>
 
@@ -22,16 +22,6 @@
 
 <p>I enjoy the space where <b>software engineering, artificial intelligence and creativity</b> meet: from full-stack apps to experiments with local language models, I'm always exploring what's possible.</p>
 
-<ul>
-<li>✧ AI engineering, machine learning and local LLMs</li>
-<li>✧ Full-stack and mobile application development</li>
-<li>✧ Big Data and intelligent solutions</li>
-<li>✧ Product thinking, teamwork and leadership</li>
-<li>✧ Learning by building, one project at a time</li>
-</ul>
-
-<p>🌙 <b>Current mindset:</b> <i>Build with purpose. Learn continuously. Create impact.</i></p>
-
 </td>
 <td width="38%" align="center" valign="middle">
 
@@ -44,6 +34,8 @@
 </td>
 </tr>
 </table>
+
+<img src="./assets/terminal.svg" width="100%" alt="Terminal: who I am, my interests, my live projects and my mindset"/>
 
 <img src="./assets/currently.svg" width="100%" alt="Currently: final-year project at MEDIANET, exploring local LLMs"/>
 
@@ -92,22 +84,41 @@ flowchart LR
 
 <div align="center">
 
-<a href="https://github.com/tass027/ai-virtual-mouse"><img src="./assets/card-ai-virtual-mouse.svg" width="32%" alt="AI Virtual Mouse"/></a>
-<a href="https://github.com/tass027/study-with-bee"><img src="./assets/card-study-with-bee.svg" width="32%" alt="Study with Bee"/></a>
-<a href="https://github.com/tass027/planify-tn"><img src="./assets/card-planify-tn.svg" width="32%" alt="Planify.tn"/></a>
-<a href="https://github.com/tass027/speech-to-text-ai"><img src="./assets/card-speech-to-text-ai.svg" width="32%" alt="Speech-to-Text AI"/></a>
-<a href="https://github.com/tass027/ai-resume-builder"><img src="./assets/card-ai-resume-builder.svg" width="32%" alt="AI Resume Builder"/></a>
 <a href="https://github.com/tass027/medianet-incubator"><img src="./assets/card-medianet-incubator.svg" width="32%" alt="MEDIANET Incubator"/></a>
 <a href="https://github.com/tass027/my-prject-hackathon-kizuna"><img src="./assets/card-mieru.svg" width="32%" alt="Mieru, built in 24 hours at the Kizuna hackathon"/></a>
+<a href="https://github.com/tass027/ai-virtual-mouse"><img src="./assets/card-ai-virtual-mouse.svg" width="32%" alt="AI Virtual Mouse"/></a>
+<a href="https://github.com/tass027/speech-to-text-ai"><img src="./assets/card-speech-to-text-ai.svg" width="32%" alt="Speech-to-Text AI"/></a>
+<a href="https://github.com/tass027/ai-resume-builder"><img src="./assets/card-ai-resume-builder.svg" width="32%" alt="AI Resume Builder"/></a>
 <a href="https://github.com/tass027/structure-city"><img src="./assets/card-structure-city.svg" width="32%" alt="Structure City"/></a>
 
 <b>Try them live:</b> <a href="https://worldquest-game.vercel.app">WorldQuest</a> · <a href="https://hackaton-kizuna.vercel.app">Mieru</a> · <a href="https://structure-city.vercel.app">Structure City</a>
 
 </div>
 
+<details>
+<summary><b>✧ More projects</b></summary>
+
+<br/>
+
+<div align="center">
+
+<a href="https://github.com/tass027/planify-tn"><img src="./assets/card-planify-tn.svg" width="32%" alt="Planify.tn"/></a>
+<a href="https://github.com/tass027/study-with-bee"><img src="./assets/card-study-with-bee.svg" width="32%" alt="Study with Bee"/></a>
+
+</div>
+
+</details>
+
 <img src="./assets/divider.svg" width="100%" alt=""/>
 
 ## ✧ Tech Stack
+
+<img src="./assets/skill-map.svg" width="100%" alt="Map linking each technology to the projects that use it"/>
+
+<details>
+<summary><b>✧ My full toolbox</b></summary>
+
+<br/>
 
 <div align="center">
 
@@ -149,9 +160,7 @@ flowchart LR
 
 </div>
 
-### Where I use it
-
-<img src="./assets/skill-map.svg" width="100%" alt="Map linking each technology to the projects that use it"/>
+</details>
 
 <img src="./assets/divider.svg" width="100%" alt=""/>
 
@@ -159,7 +168,7 @@ flowchart LR
 
 <div align="center">
 
-<img src="https://raw.githubusercontent.com/tass027/tass027/output/activity.svg" width="100%" alt="GitHub activity, contributions per week"/>
+<img src="https://raw.githubusercontent.com/tass027/tass027/output/activity.svg" width="100%" alt="My GitHub activity drawn as a city at night: one building for each active day"/>
 
 <img src="https://raw.githubusercontent.com/tass027/tass027/output/languages.svg" width="100%" alt="Languages used across my public projects"/>
 
@@ -203,8 +212,9 @@ flowchart LR
 
 <div align="center">
 
-<a href="https://github.com/tass027"><img src="https://img.shields.io/badge/GitHub-190019?style=for-the-badge&logo=github&logoColor=FBE4D8" alt="GitHub"/></a>
-<a href="https://www.linkedin.com/in/tasnim-mehrabi-9bb6372b3/"><img src="https://img.shields.io/badge/LinkedIn-2B124C?style=for-the-badge&logo=linkedin&logoColor=FBE4D8" alt="LinkedIn"/></a>
+<a href="https://worldquest-game.vercel.app"><img src="./assets/button-play.svg" height="64" alt="Play WorldQuest"/></a>
+<a href="https://www.linkedin.com/in/tasnim-mehrabi-9bb6372b3/"><img src="./assets/button-linkedin.svg" height="64" alt="LinkedIn"/></a>
+<a href="https://github.com/tass027?tab=repositories"><img src="./assets/button-projects.svg" height="64" alt="All my projects"/></a>
 
 <br/>
 
