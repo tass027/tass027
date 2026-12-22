@@ -7,7 +7,7 @@
 <b>🟢 Open to AI and full-stack opportunities</b>
 
 <a href="https://worldquest-game.vercel.app"><img src="./assets/button-play.svg" height="56" alt="Play WorldQuest"/></a>
-<a href="https://www.linkedin.com/in/tasnim-mehrabi-9bb6372b3/"><img src="./assets/button-linkedin.svg" height="56" alt="LinkedIn"/></a>
+<a href="https://www.linkedin.com/in/tasnim-elmehrabi/"><img src="./assets/button-linkedin.svg" height="56" alt="LinkedIn"/></a>
 <a href="https://github.com/tass027?tab=repositories"><img src="./assets/button-projects.svg" height="56" alt="All my projects"/></a>
 
 </div>
@@ -214,7 +214,7 @@
 <div align="center">
 
 <a href="https://worldquest-game.vercel.app"><img src="./assets/button-play.svg" height="56" alt="Play WorldQuest"/></a>
-<a href="https://www.linkedin.com/in/tasnim-mehrabi-9bb6372b3/"><img src="./assets/button-linkedin.svg" height="56" alt="LinkedIn"/></a>
+<a href="https://www.linkedin.com/in/tasnim-elmehrabi/"><img src="./assets/button-linkedin.svg" height="56" alt="LinkedIn"/></a>
 <a href="https://github.com/tass027?tab=repositories"><img src="./assets/button-projects.svg" height="56" alt="All my projects"/></a>
 
 <br/>
