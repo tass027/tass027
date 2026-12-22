@@ -43,6 +43,18 @@
 
 <img src="./assets/divider.svg" width="100%" alt=""/>
 
+## ✦ My Neural Network
+
+<img src="./assets/portrait-network.svg" width="100%" alt="A small neural network learns to paint my portrait, from noise to the finished picture"/>
+
+<div align="center">
+
+<sub>Real training, written from scratch with NumPy: <a href="./lab/portrait_network.py">read the code</a></sub>
+
+</div>
+
+<img src="./assets/divider.svg" width="100%" alt=""/>
+
 ## ✦ Featured: WorldQuest
 
 <div align="center">
@@ -107,7 +119,7 @@
 
 ## ✧ Tech Stack
 
-<img src="./assets/skill-map.svg" width="100%" alt="Map linking each technology to the projects that use it"/>
+<img src="./assets/skill-network.svg" width="100%" alt="My skills as a neural network: machine learning, local LLMs, full-stack and mobile, through my technologies, to what I build"/>
 
 <details>
 <summary><b>✧ My full toolbox</b></summary>
@@ -162,11 +174,11 @@
 
 <div align="center">
 
-<img src="https://raw.githubusercontent.com/tass027/tass027/output/activity.svg" width="100%" alt="My GitHub activity drawn as a city at night: one building for each active day"/>
+<img src="https://raw.githubusercontent.com/tass027/tass027/output-preview/city.webp" width="100%" alt="My GitHub activity as a 3D city at night: one building for each active day"/>
 
-<img src="https://raw.githubusercontent.com/tass027/tass027/output/languages.svg" width="100%" alt="Languages used across my public projects"/>
+<img src="https://raw.githubusercontent.com/tass027/tass027/output-preview/languages.svg" width="100%" alt="Languages used across my public projects"/>
 
-<sub>Redrawn every night by <a href="./.github/workflows/live-cards.yml">my own GitHub Action</a></sub>
+<sub>Built and filmed in 3D every night by <a href="./.github/workflows/live-cards.yml">my own GitHub Action</a> · 3D models: <a href="https://github.com/KayKit-Game-Assets/KayKit-City-Builder-Bits-1.0">KayKit</a></sub>
 
 </div>
 

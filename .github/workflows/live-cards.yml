@@ -20,15 +20,23 @@ jobs:
       - name: Get the scripts
         uses: actions/checkout@v4
 
-      - name: Draw the activity and language cards
+      - name: Read the GitHub activity and draw the language card
         run: python3 .github/scripts/live_cards.py "$GITHUB_REPOSITORY_OWNER" dist
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
+      - name: Install the 3D tools
+        working-directory: .github/city
+        run: npm ci --no-audit --no-fund
+
+      - name: Film the 3D city
+        working-directory: .github/city
+        run: node film.mjs ../../dist/city.json ../../dist/city.webp
+
       - name: Publish to output branch
         uses: crazy-max/ghaction-github-pages@v4
         with:
-          target_branch: output
+          target_branch: ${{ github.ref_name == 'main' && 'output' || 'output-preview' }}
           build_dir: dist
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
