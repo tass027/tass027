@@ -35,8 +35,8 @@ query($login: String!) {
 }
 """
 
-WEEKS = 16  # length of the city
-TILE = (26, 13)  # half width and half height of a tile
+WEEKS = 10  # length of the city
+TILE = (34, 17)  # half width and half height of a tile
 FONT = "font-family=\"Poppins,'Segoe UI',Helvetica,Arial,sans-serif\""
 COLORS = ["#FBE4D8", "#F2A9C4", "#C79BE8", "#E58FB0", "#B9A3F5", "#F7C59F", "#854F6C"]
 DEFS = """<defs>
@@ -103,6 +103,15 @@ def building(x: float, y: float, height: float, seed: int) -> str:
     return body
 
 
+def tree(x: float, y: float) -> str:
+    base = y + TILE[1]
+    return (
+        f'<path d="M{x:.0f},{base + 3:.0f}v-8" stroke="#DFB6B2" stroke-width="2.5"/>'
+        f'<circle cx="{x:.0f}" cy="{base - 11:.0f}" r="8" fill="#6B3F7A"/>'
+        f'<circle cx="{x - 2:.0f}" cy="{base - 13:.0f}" r="4" fill="#9A62A8"/>'
+    )
+
+
 def activity_card(user: dict, repos: list[dict]) -> str:
     """Draw the last weeks as a city at night: one tile per day, one building per active day."""
     calendar = user["contributionsCollection"]["contributionCalendar"]
@@ -132,8 +141,10 @@ def activity_card(user: dict, repos: list[dict]) -> str:
         corners = [(x, y), (x + w, y + h), (x, y + 2 * h), (x - w, y + h)]
         body += polygon(corners, "#2B124C", ' stroke="#854F6C" stroke-opacity=".5"')
         if count:
-            body += building(x, y, 22 + 108 * (count / peak) ** 0.5, c * 7 + r + 1)
-    for c in range(0, len(weeks), 4):
+            body += building(x, y, 24 + 112 * (count / peak) ** 0.5, c * 7 + r + 1)
+        elif (c * 5 + r * 3) % 4 == 0:
+            body += tree(x, y)
+    for c in range(0, len(weeks), 3):
         day = date.fromisoformat(weeks[c][0]["date"])
         body += text(left + (c - 7) * w - 8, top + (c + 7) * h + 24, f"{day:%d %b}", 15, "#DFB6B2", anchor="end")
     body += text(36, 438, "One building = one active day", 16, "#DFB6B2")

@@ -4,9 +4,11 @@
 
 <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=500&size=17&duration=2600&pause=900&color=DFB6B2&center=true&vCenter=true&width=720&height=34&lines=Dream+it.+Code+it.+Build+it.;Training+local+LLMs+with+Ollama+%F0%9F%A7%A0;Big+Data+%7C+AI+%7C+Full-Stack+%E2%9C%A8;Turning+ideas+into+real+projects+%F0%9F%9A%80" alt="Animated tagline"/>
 
-<a href="https://worldquest-game.vercel.app"><img src="./assets/button-play.svg" height="64" alt="Play WorldQuest"/></a>
-<a href="https://www.linkedin.com/in/tasnim-mehrabi-9bb6372b3/"><img src="./assets/button-linkedin.svg" height="64" alt="LinkedIn"/></a>
-<a href="https://github.com/tass027?tab=repositories"><img src="./assets/button-projects.svg" height="64" alt="All my projects"/></a>
+<b>🟢 Open to AI and full-stack opportunities</b>
+
+<a href="https://worldquest-game.vercel.app"><img src="./assets/button-play.svg" height="56" alt="Play WorldQuest"/></a>
+<a href="https://www.linkedin.com/in/tasnim-mehrabi-9bb6372b3/"><img src="./assets/button-linkedin.svg" height="56" alt="LinkedIn"/></a>
+<a href="https://github.com/tass027?tab=repositories"><img src="./assets/button-projects.svg" height="56" alt="All my projects"/></a>
 
 </div>
 
@@ -18,7 +20,7 @@
 
 <h2>✦ About Me</h2>
 
-<p>Hi! I'm <b>Tasnim Elmehrabi</b>, an <b>AI Engineering student</b> who loves turning curious ideas into useful digital experiences.</p>
+<p>Hi! I'm <b>Tasnim Elmehrabi</b>, a first-year <b>AI Engineering student</b> who loves turning curious ideas into useful digital experiences.</p>
 
 <p>I enjoy the space where <b>software engineering, artificial intelligence and creativity</b> meet: from full-stack apps to experiments with local language models, I'm always exploring what's possible.</p>
 
@@ -37,7 +39,7 @@
 
 <img src="./assets/terminal.svg" width="100%" alt="Terminal: who I am, my interests, my live projects and my mindset"/>
 
-<img src="./assets/currently.svg" width="100%" alt="Currently: final-year project at MEDIANET, exploring local LLMs"/>
+<img src="./assets/currently.svg" width="100%" alt="Currently: first year of AI Engineering, exploring local LLMs"/>
 
 <img src="./assets/divider.svg" width="100%" alt=""/>
 
@@ -212,9 +214,9 @@ flowchart LR
 
 <div align="center">
 
-<a href="https://worldquest-game.vercel.app"><img src="./assets/button-play.svg" height="64" alt="Play WorldQuest"/></a>
-<a href="https://www.linkedin.com/in/tasnim-mehrabi-9bb6372b3/"><img src="./assets/button-linkedin.svg" height="64" alt="LinkedIn"/></a>
-<a href="https://github.com/tass027?tab=repositories"><img src="./assets/button-projects.svg" height="64" alt="All my projects"/></a>
+<a href="https://worldquest-game.vercel.app"><img src="./assets/button-play.svg" height="56" alt="Play WorldQuest"/></a>
+<a href="https://www.linkedin.com/in/tasnim-mehrabi-9bb6372b3/"><img src="./assets/button-linkedin.svg" height="56" alt="LinkedIn"/></a>
+<a href="https://github.com/tass027?tab=repositories"><img src="./assets/button-projects.svg" height="56" alt="All my projects"/></a>
 
 <br/>
 
