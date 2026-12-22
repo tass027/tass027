@@ -49,6 +49,45 @@
 
 <img src="./assets/divider.svg" width="100%" alt=""/>
 
+## ✦ Featured: WorldQuest
+
+<div align="center">
+
+<a href="https://worldquest-game.vercel.app"><img src="./assets/worldquest-showcase.svg" width="100%" alt="WorldQuest: choose a country, prepare the army, battle, quiz, mini-game, collect the card"/></a>
+
+<b>A strategy and culture game in the browser: win a battle, a quiz and a traditional game to conquer each country.</b>
+
+<a href="https://worldquest-game.vercel.app"><img src="https://img.shields.io/badge/Play%20the%20game-854F6C?style=for-the-badge&logo=vercel&logoColor=FBE4D8" alt="Play the game"/></a>
+<a href="https://github.com/tass027/worldquest"><img src="https://img.shields.io/badge/See%20the%20code-2B124C?style=for-the-badge&logo=github&logoColor=FBE4D8" alt="See the code"/></a>
+
+</div>
+
+<details>
+<summary><b>✧ Under the hood</b></summary>
+
+<br/>
+
+```mermaid
+flowchart LR
+    P([Player]) --> M[3D globe<br/>Three.js]
+    M --> B[Battle] --> Q[Quiz] --> G[Mini-game] --> C([Country conquered])
+    C --> S[(Browser save)]
+    S -. optional account .-> A[Django REST API]
+    A --> D[(PostgreSQL)]
+    A --- W[WebSocket duels<br/>Channels + Redis]
+```
+
+| Part | What it does |
+|---|---|
+| World map | 3D globe with real borders, day and night, clouds and live weather, and a 2D map on simple devices |
+| Languages | English, French, Italian and Arabic, with a full right-to-left layout |
+| Quality | Strict TypeScript, Vitest and pytest, checked by GitHub Actions |
+| Backend | Accounts, leaderboard and live duels are in the code, and not part of the public demo yet |
+
+</details>
+
+<img src="./assets/divider.svg" width="100%" alt=""/>
+
 ## ✦ Selected Projects
 
 <div align="center">
@@ -59,6 +98,10 @@
 <a href="https://github.com/tass027/speech-to-text-ai"><img src="./assets/card-speech-to-text-ai.svg" width="32%" alt="Speech-to-Text AI"/></a>
 <a href="https://github.com/tass027/ai-resume-builder"><img src="./assets/card-ai-resume-builder.svg" width="32%" alt="AI Resume Builder"/></a>
 <a href="https://github.com/tass027/medianet-incubator"><img src="./assets/card-medianet-incubator.svg" width="32%" alt="MEDIANET Incubator"/></a>
+<a href="https://github.com/tass027/my-prject-hackathon-kizuna"><img src="./assets/card-mieru.svg" width="32%" alt="Mieru, built in 24 hours at the Kizuna hackathon"/></a>
+<a href="https://github.com/tass027/structure-city"><img src="./assets/card-structure-city.svg" width="32%" alt="Structure City"/></a>
+
+<b>Try them live:</b> <a href="https://worldquest-game.vercel.app">WorldQuest</a> · <a href="https://hackaton-kizuna.vercel.app">Mieru</a> · <a href="https://structure-city.vercel.app">Structure City</a>
 
 </div>
 
@@ -79,7 +122,7 @@
 <td align="center" width="50%">
 
 <b>✦ Frontend · Backend · Mobile</b><br/><br/>
-<img src="https://skillicons.dev/icons?i=react,nextjs,angular,html,css,tailwind,nodejs,express,spring,django,androidstudio&theme=dark" alt="Development stack"/>
+<img src="https://skillicons.dev/icons?i=react,nextjs,angular,threejs,vite,html,css,tailwind,nodejs,express,spring,django,androidstudio&theme=dark&perline=7" alt="Development stack"/>
 
 </td>
 </tr>
@@ -87,7 +130,7 @@
 <td align="center">
 
 <b>◈ Data · Tools · Platforms</b><br/><br/>
-<img src="https://skillicons.dev/icons?i=mongodb,mysql,git,github,docker,linux,postman&theme=dark" alt="Tools"/>
+<img src="https://skillicons.dev/icons?i=mongodb,mysql,postgres,redis,supabase,git,github,githubactions,docker,linux,postman,vercel&theme=dark&perline=6" alt="Tools"/>
 
 </td>
 <td align="center">
@@ -97,10 +140,34 @@
 <img src="https://img.shields.io/badge/Mistral-LLM-522B5B?style=for-the-badge" alt="Mistral"/>
 <img src="https://img.shields.io/badge/LLaMA%203.2-LLM-2B124C?style=for-the-badge" alt="LLaMA 3.2"/>
 <img src="https://img.shields.io/badge/Hadoop-Big%20Data-854F6C?style=for-the-badge&logo=apachehadoop&logoColor=FBE4D8" alt="Hadoop"/>
+<img src="https://img.shields.io/badge/Whisper-Speech-522B5B?style=for-the-badge" alt="Whisper"/>
+<img src="https://img.shields.io/badge/OpenCV-Vision-2B124C?style=for-the-badge&logo=opencv&logoColor=FBE4D8" alt="OpenCV"/>
 
 </td>
 </tr>
 </table>
+
+</div>
+
+### Where I use it
+
+<img src="./assets/skill-map.svg" width="100%" alt="Map linking each technology to the projects that use it"/>
+
+<img src="./assets/divider.svg" width="100%" alt=""/>
+
+## ✦ Live from GitHub
+
+<div align="center">
+
+<img src="https://raw.githubusercontent.com/tass027/tass027/output/activity.svg" width="100%" alt="GitHub activity over the last 12 months"/>
+<img src="https://raw.githubusercontent.com/tass027/tass027/output/languages.svg" width="100%" alt="Languages used across my public projects"/>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/tass027/tass027/output/github-contribution-grid-snake-dark.svg"/>
+  <img src="https://raw.githubusercontent.com/tass027/tass027/output/github-contribution-grid-snake.svg" width="100%" alt="Snake eating my contribution graph"/>
+</picture>
+
+<sub>Redrawn every night by <a href="./.github/workflows/snake.yml">my own GitHub Action</a></sub>
 
 </div>
 
@@ -136,8 +203,7 @@
 <div align="center">
 
 <a href="https://github.com/tass027"><img src="https://img.shields.io/badge/GitHub-190019?style=for-the-badge&logo=github&logoColor=FBE4D8" alt="GitHub"/></a>
-<!-- TO COMPLETE: replace VOTRE-PROFIL with your real LinkedIn username -->
-<a href="https://www.linkedin.com/in/VOTRE-PROFIL](https://www.linkedin.com/in/tasnim-mehrabi-9bb6372b3/"><img src="https://img.shields.io/badge/LinkedIn-2B124C?style=for-the-badge&logo=linkedin&logoColor=FBE4D8" alt="LinkedIn"/></a>
+<a href="https://www.linkedin.com/in/tasnim-mehrabi-9bb6372b3/"><img src="https://img.shields.io/badge/LinkedIn-2B124C?style=for-the-badge&logo=linkedin&logoColor=FBE4D8" alt="LinkedIn"/></a>
 
 <br/>
 
