@@ -159,7 +159,8 @@ flowchart LR
 
 <div align="center">
 
-<img src="https://raw.githubusercontent.com/tass027/tass027/output/activity.svg" width="100%" alt="GitHub activity over the last 12 months"/>
+<img src="https://raw.githubusercontent.com/tass027/tass027/output/activity.svg" width="100%" alt="GitHub activity, contributions per week"/>
+
 <img src="https://raw.githubusercontent.com/tass027/tass027/output/languages.svg" width="100%" alt="Languages used across my public projects"/>
 
 <picture>

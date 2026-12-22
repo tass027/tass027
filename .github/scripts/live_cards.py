@@ -35,6 +35,7 @@ query($login: String!) {
 }
 """
 
+WEEKS = 16  # length of the chart
 FONT = "font-family=\"Poppins,'Segoe UI',Helvetica,Arial,sans-serif\""
 COLORS = ["#FBE4D8", "#F2A9C4", "#C79BE8", "#E58FB0", "#B9A3F5", "#F7C59F", "#854F6C"]
 DEFS = """<defs>
@@ -73,28 +74,21 @@ def card(height: int, label: str, body: str) -> str:
     )
 
 
-def longest_streak(counts: list[int]) -> int:
-    best = run = 0
-    for count in counts:
-        run = run + 1 if count else 0
-        best = max(best, run)
-    return best
-
-
 def activity_card(user: dict, repos: list[dict]) -> str:
     calendar = user["contributionsCollection"]["contributionCalendar"]
     weeks = [w["contributionDays"] for w in calendar["weeks"]]
-    counts = [d["contributionCount"] for week in weeks for d in week]
     totals = [sum(d["contributionCount"] for d in week) for week in weeks]
+    languages = {e["node"]["name"] for r in repos for e in r["languages"]["edges"]}
     figures = [
-        (calendar["totalContributions"], "contributions"),
-        (sum(1 for c in counts if c), "active days"),
-        (longest_streak(counts), "days, best streak"),
+        (calendar["totalContributions"], "contributions in a year"),
         (len(repos), "public projects"),
+        (len(languages), "languages used"),
+        (max(totals), "in the best week"),
     ]
+    weeks, totals = weeks[-WEEKS:], totals[-WEEKS:]
     body = '<circle class="p" cx="42" cy="44" r="6" fill="#34d399"/>'
-    body += text(58, 51, "Activity, last 12 months", 22, weight=700)
-    body += text(964, 51, f"Updated {date.today():%d %b %Y}", 16, "#DFB6B2", anchor="end")
+    body += text(58, 51, "GitHub activity", 22, weight=700)
+    body += text(964, 51, f"Contributions per week, last {WEEKS} weeks  ·  Updated {date.today():%d %b %Y}", 16, "#DFB6B2", anchor="end")
     for i, (value, label) in enumerate(figures):
         x = 36 + i * 240
         body += text(x, 116, f"{value:,}", 42, weight=700) + text(x, 144, label, 17, "#DFB6B2")
@@ -106,22 +100,17 @@ def activity_card(user: dict, repos: list[dict]) -> str:
     line = " ".join(f"{x:.1f},{y:.1f}" for x, y in points)
     body += f'<polygon points="{left},{bottom} {line} {right},{bottom}" fill="url(#area)"/>'
     body += f'<polyline points="{line}" fill="none" stroke="#FBE4D8" stroke-width="2.5" stroke-linejoin="round"/>'
-    best = totals.index(max(totals))
-    x, y = points[best]
-    label_x = min(max(round(x), 100), 900)
-    body += f'<circle class="p" cx="{x:.1f}" cy="{y:.1f}" r="6" fill="#F2A9C4"/>'
-    body += text(label_x, round(y - 14), f"Best week: {peak}", 16, "#FBE4D8", 600, "middle")
-    previous, last_x = None, -100
-    for i, week in enumerate(weeks):
-        month = date.fromisoformat(week[0]["date"])
-        x = left + i * step
-        if month.month != previous and x - last_x > 60 and x < 940:
-            body += text(round(x), 326, f"{month:%b}", 15, "#DFB6B2")
-            last_x = x
-        previous = month.month
+    for i, ((x, y), total) in enumerate(zip(points, totals)):
+        edge = "start" if i == 0 else "end" if i == len(points) - 1 else "middle"
+        if total:
+            body += f'<circle cx="{x:.1f}" cy="{y:.1f}" r="5" fill="#F2A9C4"/>'
+            body += text(round(x), round(y - 13), total, 16, "#FBE4D8", 600, edge)
+        if i % 3 == 0:
+            day = date.fromisoformat(weeks[i][0]["date"])
+            body += text(round(x), 326, f"{day:%d %b}", 15, "#DFB6B2", anchor=edge)
     recent = "   ·   ".join(r["name"] for r in repos[:3])
     body += text(36, 366, "Last updated projects:", 17, "#DFB6B2") + text(226, 366, recent, 17, weight=600)
-    return card(392, "GitHub activity over the last 12 months", body)
+    return card(392, "GitHub activity, contributions per week", body)
 
 
 def languages_card(repos: list[dict]) -> str:
@@ -140,7 +129,7 @@ def languages_card(repos: list[dict]) -> str:
     ranked = sorted(((n, s / counted) for n, s in shares.items()), key=lambda item: -item[1])
     top = ranked[:6]
     rest = 1 - sum(s for _, s in top)
-    if rest > 0.001:
+    if rest >= 0.005:
         top.append(("Other", rest))
 
     body = text(36, 51, "Languages I use", 22, weight=700)
