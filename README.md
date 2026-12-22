@@ -61,15 +61,7 @@
 
 <br/>
 
-```mermaid
-flowchart LR
-    P([Player]) --> M[3D globe<br/>Three.js]
-    M --> B[Battle] --> Q[Quiz] --> G[Mini-game] --> C([Country conquered])
-    C --> S[(Browser save)]
-    S -. optional account .-> A[Django REST API]
-    A --> D[(PostgreSQL)]
-    A --- W[WebSocket duels<br/>Channels + Redis]
-```
+<img src="./assets/worldquest-architecture.svg" width="100%" alt="WorldQuest: globe, battle, quiz and mini-game, then the save in the browser or with an optional account"/>
 
 | Part | What it does |
 |---|---|
