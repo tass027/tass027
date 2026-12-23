@@ -174,9 +174,9 @@
 
 <div align="center">
 
-<img src="https://raw.githubusercontent.com/tass027/tass027/output-preview/city.webp" width="100%" alt="My GitHub activity as a 3D city at night: one building for each active day"/>
+<img src="https://raw.githubusercontent.com/tass027/tass027/output/city.webp" width="100%" alt="My GitHub activity as a 3D city at night: one building for each active day"/>
 
-<img src="https://raw.githubusercontent.com/tass027/tass027/output-preview/languages.svg" width="100%" alt="Languages used across my public projects"/>
+<img src="https://raw.githubusercontent.com/tass027/tass027/output/languages.svg" width="100%" alt="Languages used across my public projects"/>
 
 <sub>Built and filmed in 3D every night by <a href="./.github/workflows/live-cards.yml">my own GitHub Action</a> · 3D models: <a href="https://github.com/KayKit-Game-Assets/KayKit-City-Builder-Bits-1.0">KayKit</a></sub>
 
